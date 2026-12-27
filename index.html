@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>V2W — Vision-Guided Precision Dexterous Manipulation</title>
+  <meta name="description" content="V2W uses weight-space programming for vision-guided robot manipulation. See the real-robot trials, challenges, and results.">
+  <meta property="og:title" content="V2W — Precision manipulation. Zero demonstrations.">
+  <meta property="og:description" content="A vision-guided controller for three-prong plug insertion on a physical PiPER arm.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN'</script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.5Q6 2 8.25 3.4l12 7.4q1.9 1.2 0 2.4l-12 7.4Q6 22 6 19.5Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 4q0-1 1-1h3q1 0 1 1v16q0 1-1 1H6q-1 0-1-1zm9 0q0-1 1-1h3q1 0 1 1v16q0 1-1 1h-3q-1 0-1-1z"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4h6M15 4h6v5M3 15v5h6M15 20h6v-5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5 5M7.5 10.5h6M10.5 7.5v6"/></symbol>
+</svg>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+<header>
+ <nav class="nav" aria-label="V2W">
+  <a class="brand" href="#main" aria-label="V2W"><img src="assets/mark.svg" alt="" width="35" height="30">V2W</a>
+  <div class="nav-actions">
+   <div class="explore">
+    <button id="menu-button" aria-expanded="false" aria-controls="menu"><span class="en">Explore</span><span class="zh">浏览</span><svg class="icon caret"><use href="#down"/></svg><svg class="icon mobile-menu"><use href="#list"/></svg></button>
+    <div id="menu" hidden>
+     <a href="#demos"><span class="en">Experiments</span><span class="zh">真机实验</span></a>
+     <a href="#results"><span class="en">Results</span><span class="zh">实验结果</span></a>
+     <a href="#method"><span class="en">How it works</span><span class="zh">技术方法</span></a>
+    </div>
+   </div>
+   <button id="language"><svg class="icon"><use href="#globe"/></svg><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">EN</span></button>
+   <a href="#demos" class="pill primary"><svg class="icon small"><use href="#play"/></svg><span class="en"><span class="wide-only">Watch </span>demos</span><span class="zh">观看实验</span></a>
+  </div>
+ </nav>
+</header>
+<main id="main">
+ <section class="hero" aria-labelledby="headline">
+  <div class="hero-copy">
+   <h1 id="headline"><span class="en">Precision manipulation.<br><em>Zero demonstrations.</em></span><span class="zh">无需示教，<br><em>实现精密插接。</em></span></h1>
+   <p class="lead"><span class="en">V2W achieves <a href="#results">95.5% success</a> in real‑world three‑prong plug insertion.</span><span class="zh">在三脚插头真机盲测中，<span class="outcome">V2W 的插接成功率达到 <a href="#results">95.5%</a>。</span></span></p>
+  </div>
+  <figure class="replay">
+   <div class="model">
+    <video id="motion" width="1250" height="952" preload="auto" muted loop playsinline disablepictureinpicture poster="assets/images/motion.jpg" aria-label="3D replay of the recorded PiPER arm motion">
+     <source src="assets/media/motion.mp4" type="video/mp4">
+     <source src="assets/media/motion.webm" type="video/webm">
+    </video>
+    <div class="annotations">
+     <svg viewBox="0 0 1250 952" aria-hidden="true">
+      <path id="wrist-line" d="M -8 476 H 250 L 366 507"/>
+      <path id="arm-line" d="M 1258 320 H 1015 L 830 183"/>
+      <g id="wrist-pin" transform="translate(366 507)"><circle r="20"/><circle r="8"/></g>
+      <g id="arm-pin" transform="translate(830 183)"><circle r="20"/><circle r="8"/></g>
+     </svg>
+     <div class="callout sensor"><span class="en">Wrist camera</span><span class="zh">腕部相机</span><small>RealSense D405</small></div>
+     <div class="callout arm"><span class="en">6-axis arm</span><span class="zh">六轴机械臂</span><small>AgileX PiPER</small></div>
+    </div>
+   </div>
+   <figcaption>
+    <button id="motion-toggle" class="icon-button" aria-label="Play motion replay"><svg class="icon"><use href="#play"/></svg></button>
+    <span class="en">3D motion replay</span><span class="zh">真机轨迹 3D 回放</span>
+    <input aria-label="Motion replay time" id="motion-seek" type="range" min="0" max="6" step=".01" value="0">
+   </figcaption>
+  </figure>
+ </section>
+ <section id="demos" class="section soft" aria-labelledby="demo-title">
+  <div class="wrap">
+   <h2 id="demo-title"><span class="en">On the real robot.</span><span class="zh">真机实验。</span></h2>
+   <div class="films">
+    <article class="film">
+     <div class="player">
+      <video id="sequence" controls muted playsinline loop preload="none" width="1280" height="720" poster="assets/images/sequence.jpg" aria-labelledby="sequence-heading" aria-describedby="sequence-description">
+       <source src="assets/media/sequence.mp4" type="video/mp4">
+       <source src="assets/media/sequence.webm" type="video/webm">
+      </video>
+     </div>
+     <div class="film-heading">
+      <h3 id="sequence-heading"><span class="en">Consecutive successes</span><span class="zh">连续成功</span></h3>
+      <span class="rate"><span class="en">3×</span><span class="zh">3 倍速</span></span>
+     </div>
+     <p id="sequence-description"><span class="en">The robot completes each insertion as the operator repositions the plug and socket between trials.</span><span class="zh">每轮重新摆放插头和插座，机械臂连续完成插接。</span></p>
+    </article>
+    <article class="film">
+     <div class="player">
+      <video id="recovery" controls muted playsinline loop preload="none" width="1280" height="720" poster="assets/images/recovery.jpg" aria-labelledby="recovery-heading" aria-describedby="recovery-description">
+       <source src="assets/media/recovery.mp4" type="video/mp4">
+       <source src="assets/media/recovery.webm" type="video/webm">
+      </video>
+     </div>
+     <div class="film-heading">
+      <h3 id="recovery-heading"><span class="en">Three disturbances</span><span class="zh">多项扰动</span></h3>
+      <span class="rate"><span class="en">Real time</span><span class="zh">原速</span></span>
+     </div>
+     <p id="recovery-description"><span class="en">The operator moves the socket, covers the camera and nudges the plug. The robot realigns and inserts it.</span><span class="zh">移动插座、遮挡腕部相机、拨动插头后，机械臂重新对准并插入。</span></p>
+    </article>
+    <article class="film">
+     <div class="player">
+      <video id="progress" controls muted playsinline loop preload="none" width="1280" height="720" poster="assets/images/progress-en.jpg" aria-labelledby="progress-heading" aria-describedby="progress-description">
+       <source src="assets/media/progress-en.mp4" type="video/mp4">
+       <source src="assets/media/progress-en.webm" type="video/webm">
+      </video>
+     </div>
+     <div class="film-heading">
+      <h3 id="progress-heading"><span class="en">Policy evolution</span><span class="zh">迭代过程</span></h3>
+      <span class="rate"><span class="en">3×</span><span class="zh">3 倍速</span></span>
+     </div>
+     <p id="progress-description"><span class="en">Six pairs of failed and successful attempts show what changed over 14 iterations.</span><span class="zh">六组失败与成功的对照，展示 14 轮迭代逐步解决的插接问题。</span></p>
+    </article>
+   </div>
+  </div>
+  <template id="player-controls">
+   <div class="transport">
+    <button type="button" class="toggle icon-button"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+    <input class="seek" type="range" min="0" max="1" step=".01" value="0">
+    <span class="clock" aria-hidden="true"></span>
+    <button type="button" class="speed">1×</button>
+    <button type="button" class="fullscreen icon-button"><svg class="icon" aria-hidden="true"><use href="#full"/></svg></button>
+   </div>
+  </template>
+ </section>
+ <section id="results" aria-labelledby="results-title">
+  <div class="wrap result-row">
+   <div class="result-stat">
+    <h2 id="results-title"><span class="en">Blind evaluation</span><span class="zh">真机盲测</span></h2>
+    <strong>95.5%</strong>
+   </div>
+   <div class="result-copy">
+    <h3><span class="en">84 successful insertions in 88 trials</span><span class="zh">88 次盲测，84 次插接成功</span></h3>
+    <p><span class="en">V2W used the same policy for every trial. We varied the position and angle of both the plug and the socket.</span><span class="zh">每次随机改变插头和插座的位置与角度，V2W 始终使用同一套策略。</span></p>
+   </div>
+   <div id="trials" role="img" aria-label="84 successful trials and 4 unsuccessful trials"></div>
+  </div>
+ </section>
+ <section class="section soft" id="method" aria-labelledby="method-title">
+  <div class="wrap">
+   <p class="eyebrow"><span class="en">Weight-space programming</span><span class="zh">权重空间编程</span></p>
+   <h2 id="method-title"><span class="en">How V2W works.</span><span class="zh">V2W 如何工作？</span></h2>
+   <div class="steps">
+    <article><h3><span class="en">Track in 3D.</span><span class="zh">跟踪三维位置。</span></h3><p><span class="en">A wrist-mounted camera tracks the plug, the socket, and which landmarks remain visible as the gripper approaches.</span><span class="zh">夹爪靠近时，腕部相机持续跟踪插头和插座的三维位置，并记录哪些关键点仍然可见。</span></p></article>
+    <article><h3><span class="en">Write the weights.</span><span class="zh">直接生成权重。</span></h3><p><span class="en">A foundation model uses the task, robot kinematics, and visual geometry to write the first neural controller without demonstrations or gradient training.</span><span class="zh">基础模型根据任务描述、机械臂运动学和视觉几何生成初始控制器权重，无需示教和梯度训练。</span></p></article>
+    <article><h3><span class="en">Revise between trials.</span><span class="zh">在实验间迭代。</span></h3><p><span class="en">The model reviews real robot feedback and revises the policy between batches. During execution, the controller runs on its own.</span><span class="zh">每批实验结束后，基础模型根据视频和传感记录修订策略。机械臂执行任务时，控制器独立运行。</span></p></article>
+   </div>
+   <button class="diagram" id="zoom" aria-label="Enlarge diagram">
+    <img id="method-image" loading="lazy" src="assets/images/method.png" width="2032" height="792" alt="V2W vision, weight synthesis, robot execution and revision loop">
+    <span class="icon-button"><svg class="icon"><use href="#expand"/></svg></span>
+   </button>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><a href="#main" class="brand"><img src="assets/mark.svg" width="30" height="26" alt="">V2W</a><a href="#main"><span class="en">Back to top</span><span class="zh">回到顶部</span></a></footer>
+<dialog id="lightbox"><button class="icon-button" id="dismiss" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button><div><img alt=""></div></dialog>
+</body>
+</html>
