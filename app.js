@@ -68,6 +68,26 @@
   motionSeek.addEventListener('input',()=>{motion.currentTime=Number(motionSeek.value);drawMotion()});
   motion.addEventListener('error',()=>{$('.replay figcaption').hidden=true});
 
+  // Keep the soundtrack out of the muted autoplay group.
+  const overview = $('#overview-video'), overviewPlay = $('#overview-play');
+  overview.controls = false;
+  overviewPlay.hidden = false;
+  overviewPlay.addEventListener('click', () => {
+    overviewPlay.hidden = true;
+    overview.controls = true;
+    overview.focus({preventScroll:true});
+    overview.play().catch(() => { overview.controls = true });
+  });
+  overview.addEventListener('play', () => {
+    overviewPlay.hidden = true;
+    overview.controls = true;
+  });
+  overview.addEventListener('ended', () => {
+    overview.controls = false;
+    overviewPlay.hidden = false;
+    overview.load();
+  });
+
   // Each film owns its sources, playback state and controls. No film switcher.
   function createPlayer(player){
     const video = player.querySelector('video');

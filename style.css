@@ -76,11 +76,21 @@ input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;
 h2{font-size:clamp(2.6rem,4.8vw,4.45rem)}
 h3{font-size:clamp(1.4rem,2vw,2rem);line-height:1.2;letter-spacing:-.045em}
 .eyebrow{margin:0 0 18px;font-size:1.0625rem;font-weight:615;color:var(--blue);letter-spacing:-.025em}
+/* The overview starts on request and uses native controls for sound and full screen. */
+#overview{padding-block:clamp(32px,4vw,64px) clamp(52px,6.25vw,100px);scroll-margin-top:-12px}
+.overview-screen{position:relative;isolation:isolate;background:white;box-shadow:0 0 0 1px var(--line),0 12px 36px #101f3709;border-radius:clamp(14px,1.4vw,24px);overflow:hidden}
+#overview-video{width:100%;aspect-ratio:16/9}
+#overview-play{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2.55%}
+#overview-play:focus-visible{outline-offset:-4px;border-radius:inherit}
+#overview-play .pill{font-size:clamp(.8rem,1.24vw,1rem);min-height:clamp(32px,4.2vw,44px);padding-inline:clamp(13px,1.75vw,22px)}
+#overview-play:hover .pill{background:#075ccc}
+#overview-play .length{padding-left:10px;margin-left:3px;line-height:1.15;border-left:1px solid #ffffff70;font-variant-numeric:tabular-nums}
+@media(max-width:420px){#overview-play .pill{min-height:28px;font-size:.75rem}}
 /* All three recordings are in the document and have independent controls. */
 #demos{--pad:clamp(62px,6.25vw,100px);padding-bottom:clamp(48px,5.2vw,84px);scroll-margin-top:calc(22px - var(--pad))}
 /* Leave room above the 16:9 recording for the fixed navigation and heading. */
-#demos .wrap{max-width:clamp(760px,calc((100svh - 216px) * 16 / 9),var(--width))}
-#demo-title{font-size:clamp(2.35rem,4.1vw,3.7rem);margin-bottom:clamp(24px,2.3vw,34px)}
+#overview,#demos .wrap{max-width:clamp(760px,calc((100svh - 216px) * 16 / 9),var(--width))}
+#overview-title,#demo-title{font-size:clamp(2.35rem,4.1vw,3.7rem);margin-bottom:clamp(24px,2.3vw,34px)}
 .films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,3vw,44px) clamp(18px,2vw,28px)}
 .film{min-width:0}
 .film-featured{grid-column:1 / -1}
@@ -124,7 +134,7 @@ body:has(.faux-full),body:has(dialog[open]){overflow:hidden}
 @media(max-width:830px){
  .result-row{max-width:640px;grid-template-columns:auto 1fr;gap:24px}
  #trials{grid-column:1/-1;grid-template-columns:repeat(44,1fr);gap:4px}
- #demo-title{font-size:clamp(2rem,7vw,3.1rem)}
+ #overview-title,#demo-title{font-size:clamp(2rem,7vw,3.1rem)}
 }
 @media(max-width:650px){
  .films{grid-template-columns:minmax(0,1fr);gap:clamp(28px,6vw,38px)}
