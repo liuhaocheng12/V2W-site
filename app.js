@@ -1,7 +1,6 @@
 'use strict';
 (() => {
   const $ = selector => document.querySelector(selector);
-  const motion = $('#motion'), motionSeek = $('#motion-seek');
   const menuButton = $('#menu-button'), menu = $('#menu'), diagram = $('#lightbox');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const title = document.title;
@@ -45,28 +44,6 @@
     button.querySelector('use').setAttribute('href',playing ? '#pause' : '#play');
     label(button,(playing ? tr('Pause ','暂停') : tr('Play ','播放')) + name);
   }
-
-  // The callouts track the same frame of the recorded motion as the 3D render.
-  function drawMotion(){
-    const frame = motion.readyState<2 ? 99 : Math.min(motionPoints.length-1,Math.floor(motion.currentTime*30));
-    const [x,y,u,v] = motionPoints[frame];
-    $('#wrist-line').setAttribute('d','M -8 476 H '+(x-116)+' L '+x+' '+y);
-    $('#arm-line').setAttribute('d','M 1258 320 H '+(u+185)+' L '+u+' '+v);
-    $('#wrist-pin').setAttribute('transform','translate('+x+' '+y+')');
-    $('#arm-pin').setAttribute('transform','translate('+u+' '+v+')');
-    updateSeek(motionSeek,motion.currentTime,6);
-  }
-  let animation;
-  function tick(){
-    drawMotion();
-    if (!motion.paused) animation=requestAnimationFrame(tick);
-  }
-  const motionButton = $('#motion-toggle');
-  motionButton.addEventListener('click',register(motion,()=>playIcon(motionButton,motion,tr('3D replay','三维回放'))));
-  motion.addEventListener('playing',()=>{cancelAnimationFrame(animation);tick()});
-  for (const ev of ['seeked','loadeddata','pause']) motion.addEventListener(ev,drawMotion);
-  motionSeek.addEventListener('input',()=>{motion.currentTime=Number(motionSeek.value);drawMotion()});
-  motion.addEventListener('error',()=>{$('.replay figcaption').hidden=true});
 
   // Keep the soundtrack out of the muted autoplay group.
   const overview = $('#overview-video'), overviewPlay = $('#overview-play');
@@ -174,11 +151,11 @@
     const visibility = new IntersectionObserver(entries=>{
       for (const {target,intersectionRatio} of entries) {
         const state = playback.get(target);
-        state.visible = intersectionRatio >= (target===motion ? .05 : .2);
+        state.visible = intersectionRatio >= .2;
         if (state.visible && !state.wanted && target.preload==='none') target.preload='metadata';
       }
       syncPlayback();
-    },{threshold:[0,.05,.2]});
+    },{threshold:[0,.2]});
     playback.forEach((_,video)=>visibility.observe(video));
   } else {
     playback.forEach(state=>state.visible=true);
@@ -219,12 +196,11 @@
   });
   function translate(){
     document.documentElement.lang=chinese?'zh-CN':'en';
-    document.title=tr(title,'V2W — 基于权重空间编程的视觉引导精密灵巧操作');
+    document.title=tr(title,'V2W：基于权重空间编程的视觉引导精密灵巧操作');
     $('#method-image').alt=tr('V2W visual perception, weight synthesis and controller revision','V2W 视觉感知、权重生成与控制器迭代流程图');
     label($('#language'),tr('切换到中文','Switch to English'));
     label(menuButton,tr('Explore','浏览主页'));
-    label(motion,tr('3D replay of a recorded PiPER trajectory','PiPER 机械臂实测轨迹的三维回放'));
-    label(motionSeek,tr('Motion replay time','三维回放进度'));
+    label(overview,tr('V2W method overview in English','V2W 英文方法介绍视频'));
     label($('#trials'),tr('84 successful trials and 4 unsuccessful trials','84 次成功，4 次未完成'));
     label($('#zoom'),tr('Enlarge diagram','放大流程图'));
     label($('#dismiss'),tr('Close','关闭'));
@@ -236,5 +212,5 @@
     if(chinese)url.searchParams.set('lang','zh');else url.searchParams.delete('lang');
     try{history.replaceState(null,'',url)}catch{}
   });
-  translate();drawMotion();
+  translate();
 })();

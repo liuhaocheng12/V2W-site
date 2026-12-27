@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <title>V2W — Vision-Guided Precision Dexterous Manipulation</title>
+  <title>V2W: Vision-Guided Precision Dexterous Manipulation via Weight-Space Programming</title>
   <meta name="description" content="V2W uses weight-space programming for vision-guided robot manipulation. See the real-robot trials, challenges, and results.">
-  <meta property="og:title" content="V2W — Precision manipulation. Zero demonstrations.">
+  <meta property="og:title" content="V2W: Vision-Guided Precision Dexterous Manipulation via Weight-Space Programming">
   <meta property="og:description" content="A vision-guided controller for three-prong plug insertion on a physical PiPER arm.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN'</script>
-  <script defer src="data.js"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="data.js?v=2"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -46,39 +46,16 @@
  </nav>
 </header>
 <main id="main">
- <section class="hero" aria-labelledby="headline">
+ <section id="overview" class="hero" aria-labelledby="headline">
   <div class="hero-copy">
-   <h1 id="headline"><span class="en">Precision manipulation.<br><em>Zero demonstrations.</em></span><span class="zh">无需示教，<br><em>实现精密插接。</em></span></h1>
-   <p class="lead"><span class="en">V2W achieves <a href="#results">95.5% success</a> in real‑world three‑prong plug insertion.</span><span class="zh">在三脚插头真机盲测中，<span class="outcome">V2W 的插接成功率达到 <a href="#results">95.5%</a>。</span></span></p>
+   <h1 id="headline">
+    <span class="en">V2W: Vision-Guided Precision <br class="compact-break">Dexterous <br class="wide-break">Manipulation via <br class="compact-break"><em>Weight-Space Programming</em></span>
+    <span class="zh">V2W：基于<em>权重空间编程</em>的<br>视觉引导精密灵巧操作</span>
+   </h1>
+   <p class="lead"><span class="en">V2W achieves <a href="#results">95.5% success</a> in three‑prong plug insertion without demonstrations.</span><span class="zh">无需示教，V2W 在三脚插头真机盲测中的插接成功率达到 <a href="#results">95.5%</a>。</span></p>
   </div>
-  <figure class="replay">
-   <div class="model">
-    <video id="motion" width="1250" height="952" preload="auto" muted loop playsinline disablepictureinpicture poster="assets/images/motion.jpg" aria-label="3D replay of the recorded PiPER arm motion">
-     <source src="assets/media/motion.mp4" type="video/mp4">
-     <source src="assets/media/motion.webm" type="video/webm">
-    </video>
-    <div class="annotations">
-     <svg viewBox="0 0 1250 952" aria-hidden="true">
-      <path id="wrist-line" d="M -8 476 H 250 L 366 507"/>
-      <path id="arm-line" d="M 1258 320 H 1015 L 830 183"/>
-      <g id="wrist-pin" transform="translate(366 507)"><circle r="20"/><circle r="8"/></g>
-      <g id="arm-pin" transform="translate(830 183)"><circle r="20"/><circle r="8"/></g>
-     </svg>
-     <div class="callout sensor"><span class="en">Wrist camera</span><span class="zh">腕部相机</span><small>RealSense D405</small></div>
-     <div class="callout arm"><span class="en">6-axis arm</span><span class="zh">六轴机械臂</span><small>AgileX PiPER</small></div>
-    </div>
-   </div>
-   <figcaption>
-    <button id="motion-toggle" class="icon-button" aria-label="Play motion replay"><svg class="icon"><use href="#play"/></svg></button>
-    <span class="en">3D motion replay</span><span class="zh">真机轨迹 3D 回放</span>
-    <input aria-label="Motion replay time" id="motion-seek" type="range" min="0" max="6" step=".01" value="0">
-   </figcaption>
-  </figure>
- </section>
- <section id="overview" class="wrap" aria-labelledby="overview-title">
-  <h2 id="overview-title"><span class="en">Method overview.</span><span class="zh">方法介绍。</span></h2>
   <div class="overview-screen">
-   <video id="overview-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/images/overview-en.png?v=4" aria-labelledby="overview-title">
+   <video id="overview-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/images/overview-en.jpg" aria-label="V2W method overview in English">
     <source src="assets/media/overview-en.mp4?v=4" type="video/mp4">
     <source src="assets/media/overview-en.webm?v=4" type="video/webm">
    </video>
