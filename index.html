@@ -10,7 +10,7 @@
   <meta property="og:description" content="A vision-guided controller for three-prong plug insertion on a physical PiPER arm.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN'</script>
   <script defer src="data.js"></script>
   <script defer src="app.js"></script>
@@ -78,18 +78,18 @@
   <div class="wrap">
    <h2 id="demo-title"><span class="en">On the real robot.</span><span class="zh">真机实验。</span></h2>
    <div class="films">
-    <article class="film">
+    <article class="film film-featured">
      <div class="player">
-      <video id="sequence" controls muted playsinline loop preload="none" width="1280" height="720" poster="assets/images/sequence.jpg" aria-labelledby="sequence-heading" aria-describedby="sequence-description">
-       <source src="assets/media/sequence.mp4" type="video/mp4">
-       <source src="assets/media/sequence.webm" type="video/webm">
+      <video id="sequence" controls muted playsinline loop preload="none" width="1280" height="720" poster="assets/images/sequence.jpg?v=2" aria-labelledby="sequence-heading" aria-describedby="sequence-description">
+       <source src="assets/media/sequence.mp4?v=2" type="video/mp4">
+       <source src="assets/media/sequence.webm?v=2" type="video/webm">
       </video>
      </div>
      <div class="film-heading">
-      <h3 id="sequence-heading"><span class="en">Consecutive successes</span><span class="zh">连续成功</span></h3>
+      <h3 id="sequence-heading"><span class="en">18 consecutive successes</span><span class="zh">连续 18 次插接成功</span></h3>
       <span class="rate"><span class="en">3×</span><span class="zh">3 倍速</span></span>
      </div>
-     <p id="sequence-description"><span class="en">The robot completes each insertion as the operator repositions the plug and socket between trials.</span><span class="zh">每轮重新摆放插头和插座，机械臂连续完成插接。</span></p>
+     <p id="sequence-description"><span class="en">The operator repositions the plug and socket between trials.</span><span class="zh">每轮插接前，操作员都会重新摆放插头和插座。</span></p>
     </article>
     <article class="film">
      <div class="player">

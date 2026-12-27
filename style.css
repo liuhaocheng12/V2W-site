@@ -78,10 +78,12 @@ h3{font-size:clamp(1.4rem,2vw,2rem);line-height:1.2;letter-spacing:-.045em}
 .eyebrow{margin:0 0 18px;font-size:1.0625rem;font-weight:615;color:var(--blue);letter-spacing:-.025em}
 /* All three recordings are in the document and have independent controls. */
 #demos{--pad:clamp(62px,6.25vw,100px);padding-bottom:clamp(48px,5.2vw,84px);scroll-margin-top:calc(22px - var(--pad))}
-#demos .wrap{--width:1360px;--inset:4.5vw}
-#demo-title{font-size:clamp(2.35rem,4.1vw,3.7rem);margin-bottom:clamp(24px,2.8vw,42px)}
-.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.65vw,30px)}
+/* Leave room above the 16:9 recording for the fixed navigation and heading. */
+#demos .wrap{max-width:clamp(760px,calc((100svh - 216px) * 16 / 9),var(--width))}
+#demo-title{font-size:clamp(2.35rem,4.1vw,3.7rem);margin-bottom:clamp(24px,2.3vw,34px)}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,3vw,44px) clamp(18px,2vw,28px)}
 .film{min-width:0}
+.film-featured{grid-column:1 / -1}
 .film-heading{display:flex;align-items:baseline;gap:8px;justify-content:space-between;margin:20px 1px 0}
 .film-heading h3{font-size:clamp(1.12rem,1.65vw,1.48rem);font-weight:640;letter-spacing:-.035em}
 .rate{color:var(--muted);font-weight:530;font-size:clamp(.78rem,1vw,.92rem);white-space:nowrap}
@@ -120,13 +122,15 @@ body:has(.faux-full),body:has(dialog[open]){overflow:hidden}
  .film-heading h3{font-size:1.08rem}
 }
 @media(max-width:830px){
- #demos .wrap{--inset:5vw;--width:640px}
- .films{grid-template-columns:minmax(0,1fr);gap:clamp(28px,6vw,44px)}
- .film-heading h3{font-size:1.28rem}.film p{font-size:1rem;margin-top:6px}
- .rate{font-size:.88rem}.transport{gap:8px;padding-inline:10px}
  .result-row{max-width:640px;grid-template-columns:auto 1fr;gap:24px}
  #trials{grid-column:1/-1;grid-template-columns:repeat(44,1fr);gap:4px}
  #demo-title{font-size:clamp(2rem,7vw,3.1rem)}
+}
+@media(max-width:650px){
+ .films{grid-template-columns:minmax(0,1fr);gap:clamp(28px,6vw,38px)}
+ .film-featured .player:not(:fullscreen,.faux-full){margin-inline:-2.5vw}
+ .film-heading h3{font-size:1.28rem}.film p{font-size:1rem;margin-top:6px}
+ .rate{font-size:.88rem}.transport{gap:8px;padding-inline:10px}
 }
 @media(max-width:585px){
  #demos{--pad:48px;padding-bottom:38px}
