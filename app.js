@@ -180,10 +180,14 @@
     if(!menu.hidden){showMenu(false);menuButton.focus()}
     $('.faux-full .fullscreen')?.click();
   });
+  const methodImage=$('#method-image'), enlarged=$('#lightbox img');
+  const englishDiagram=methodImage.getAttribute('src'), englishDescription=methodImage.alt;
   $('#zoom').addEventListener('click',()=>{
-    $('#lightbox img').src=$('#method-image').src;
-    $('#lightbox img').alt=$('#method-image').alt;
-    diagram.showModal();syncPlayback();
+    enlarged.src=methodImage.src;
+    enlarged.alt=methodImage.alt;
+    diagram.showModal();
+    enlarged.parentElement.scrollLeft=0;
+    syncPlayback();
   });
   $('#dismiss').addEventListener('click',()=>diagram.close());
   diagram.addEventListener('click',e=>{if(e.target===diagram)diagram.close()});
@@ -197,7 +201,9 @@
   function translate(){
     document.documentElement.lang=chinese?'zh-CN':'en';
     document.title=tr(title,'V2W：基于权重空间编程的视觉引导精密灵巧操作');
-    $('#method-image').alt=tr('V2W visual perception, weight synthesis and controller revision','V2W 视觉感知、权重生成与控制器迭代流程图');
+    const imageSource=tr(englishDiagram,methodImage.dataset.zh);
+    if(methodImage.getAttribute('src')!==imageSource)methodImage.src=imageSource;
+    methodImage.alt=tr(englishDescription,'V2W 跟踪关键点，合成控制器的初始权重，再根据真机执行反馈更新权重。');
     label($('#language'),tr('切换到中文','Switch to English'));
     label(menuButton,tr('Explore','浏览主页'));
     label(overview,tr('V2W method overview in English','V2W 英文方法介绍视频'));

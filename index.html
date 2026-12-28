@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="style.css?v=6">
   <script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN'</script>
   <script defer src="data.js?v=2"></script>
-  <script defer src="app.js?v=4"></script>
+  <script defer src="app.js?v=8"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -142,7 +142,7 @@
     <article><h3><span class="en">Revise between trials.</span><span class="zh">在实验间迭代。</span></h3><p><span class="en">The model reviews real robot feedback and revises the policy between batches. During execution, the controller runs on its own.</span><span class="zh">每批实验结束后，基础模型根据视频和传感记录修订策略。机械臂执行任务时，控制器独立运行。</span></p></article>
    </div>
    <button class="diagram" id="zoom" aria-label="Enlarge diagram">
-    <img id="method-image" loading="lazy" src="assets/images/method.png" width="2032" height="792" alt="V2W vision, weight synthesis, robot execution and revision loop">
+    <img id="method-image" loading="lazy" src="assets/images/method.png?v=8" data-zh="assets/images/method-zh.png?v=8" width="3660" height="1440" alt="V2W tracks keypoints, synthesizes initial controller weights and revises them using feedback from robot rollouts.">
     <span class="icon-button"><svg class="icon"><use href="#expand"/></svg></span>
    </button>
   </div>
